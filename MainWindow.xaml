@@ -8,36 +8,79 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         Title="MainWindow" Height="880" Width="1720">
-    <Border Style="{StaticResource AppBorder}">
-        <Grid>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="25"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="220" x:Name="NavBar"/>
-                <ColumnDefinition Width="*" x:Name="ContentViewer"/>
+                <ColumnDefinition x:Name="NavBar" Width="{StaticResource NavBarWidth}"/>
+                <ColumnDefinition x:Name="ContentViewer" Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid Grid.Column="0">
+
+            <Border Grid.Column="0"
+                    BorderThickness="0, 0, 1, 0"
+                    BorderBrush="{StaticResource Brush.Border}">
+                <Grid Background="{StaticResource Brush.Background}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="150"/>
+                        <RowDefinition/>
+                        <RowDefinition Height="20"/>
+                    </Grid.RowDefinitions>
+
+                    <ListBox x:Name="NavList" Grid.Row="1"
+                             BorderThickness="0"
+                             SelectionChanged="NavList_SelectionChanged"
+                             Background="Transparent">
+                        <ListBoxItem Tag="{x:Type pages:AppHubPage}">
+                            <controls:NavItem IconGeometry="{StaticResource AppIconGeometry}"
+                                  IconBrush="{DynamicResource NavIconBrush}"
+                                  IconSize="{StaticResource NavIconSize}"/>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="{x:Type pages:VaultPage}">
+                            <controls:NavItem IconGeometry="{StaticResource AppIconGeometry}"
+                                  IconBrush="{DynamicResource NavIconBrush}"
+                                  IconSize="{StaticResource NavIconSize}"/>
+                        </ListBoxItem>
+                    </ListBox>
+
+                    <TextBlock Grid.Row="2"
+                               HorizontalAlignment="Center"
+                               Foreground="{StaticResource Brush.TextMuted}">
+                        v0.0.0
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+
+            <Grid Grid.Column="1"
+                  Background="{StaticResource Brush.Background}">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="150"/>
-                    <RowDefinition/>
-                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <ListBox x:Name="NavList" Grid.Row="1"
-                         BorderThickness="0"
-                         SelectionChanged="NavList_SelectionChanged">
-                    <ListBoxItem Tag="{x:Type pages:AppHubPage}">
-                        <controls:NavItem Title="App Hub" IconSource="{DynamicResource AppHubIcon}"/>
-                    </ListBoxItem>
-                    <ListBoxItem Tag="{x:Type pages:VaultPage}">
-                        <controls:NavItem Title="Vault" IconSource="{DynamicResource PasswordManagerIcon}"/>
-                    </ListBoxItem>
-                </ListBox>
+                <Border Grid.Row="0"
+                        BorderThickness="0, 0, 0, 1"
+                        BorderBrush="{StaticResource Brush.Border}">
+                </Border>
 
-                <TextBlock Grid.Row="2" HorizontalAlignment="Center">Version: 0.0.0</TextBlock>
+                <Frame Grid.Row="1"
+                       NavigationUIVisibility="Hidden"
+                       x:Name="ContentFrame"/>
+
             </Grid>
-
-            <Frame Grid.Column="1"
-                   NavigationUIVisibility="Hidden"
-                   x:Name="ContentFrame"/>
         </Grid>
-    </Border>
+
+        <Border Grid.Row="1"
+                Background="Black"
+                BorderBrush="{StaticResource Brush.Border}"
+                BorderThickness="0,1,0,0">
+            
+        </Border>
+
+    </Grid>
+    
 </Window>
