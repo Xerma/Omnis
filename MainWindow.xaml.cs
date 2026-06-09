@@ -12,8 +12,6 @@ using Omnis.Scripts.Buttons;
 
 namespace Omnis
 {
-    // EMPTY LOADED ICONS FOLDER ON CLOSE
-
     public partial class MainWindow : Window
     {
         AppSearch appSearch = new();
@@ -24,33 +22,24 @@ namespace Omnis
             Loaded += (_, _) => NavList.SelectedIndex = 0;
         }
 
-        private void AppSearch_Directory(object sender, RoutedEventArgs e)
-        {
-            //UPDATE STATUS ON MAIN WINDOW -> Running
-
-            appSearch.DirectorySearch();
-
-            //UPDATE STATUS ON MAIN WINDOW -> Idle/Ready
-        }
-
-        private void UpdateAppStatus()
-        {
-
-        }
-
         private void NavList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (NavList.SelectedItem is not ListBoxItem item) return;
+
             if (item.Tag is Type pageType)
             {
-                Page page = (Page)Activator.CreateInstance(pageType);
-                ContentFrame.Navigate(page);
-                ContentFrame.NavigationService.RemoveBackEntry();
+                object? obj = Activator.CreateInstance(pageType);
+                if (obj is Page page)
+                {
+                    ContentFrame.Navigate(page);
+                    ContentFrame.NavigationService?.RemoveBackEntry();
+                }
+                // else: CreateInstance returned null or returned a type that isn't Page — do nothing or handle error
             }
             else if (item.Tag is string uri)
             {
                 ContentFrame.Navigate(new Uri(uri, UriKind.RelativeOrAbsolute));
-                ContentFrame.NavigationService.RemoveBackEntry();
+                ContentFrame.NavigationService?.RemoveBackEntry();
             }
         }
     }
