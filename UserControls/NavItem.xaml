@@ -8,13 +8,21 @@
              d:DesignHeight="50" d:DesignWidth="200"
              x:Name="Root">
     <Grid>
+        <!--
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="30"/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
+        -->
 
-        <Image Source="{Binding IconSource, ElementName=Root}" SnapsToDevicePixels="True"/>
+        <Path Grid.Column="0" 
+              Data="{Binding IconGeometry, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              Fill="{Binding IconBrush, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              Width="{Binding IconSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              Stretch="Uniform"/>
 
+        <!--
         <TextBlock Grid.Column="1"
                    Text="{Binding Title, ElementName=Root}"
                    VerticalAlignment="Center"
@@ -22,5 +30,6 @@
                    FontSize="17"
                    FontWeight="Medium"
                    Margin="15,0"/>
+        -->
     </Grid>
 </UserControl>
