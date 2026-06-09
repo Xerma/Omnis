@@ -8,7 +8,151 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AppHubPage">
 
-    <Grid Background="Blue">
+    <Grid Background="Transparent">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0, 0, 1, 0"
+                BorderBrush="{StaticResource Brush.Border}">
+            <Grid Background="{StaticResource Brush.Surface}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="30"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Padding="3">
+                        <Button Click="GetApps">
+                            Get Apps
+                        </Button>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Padding="3">
+                        <TextBox />
+                    </Border>
+                    
+                </Grid>
+                
+                <ListBox Background="Transparent"
+                         BorderThickness="0"
+                         x:Name="AppHubList"
+                         Grid.Row="1"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         ItemsSource="{Binding AppsView}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel VirtualizingPanel.VirtualizationMode="Recycling"
+                                                    VirtualizingPanel.IsVirtualizing="True"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+
+                                        <Border x:Name="Border"
+                                                CornerRadius="0"
+                                                Background="Transparent"
+                                                Height="25">
+                                            <ContentPresenter/>
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+
+                                            <Trigger Property="IsMouseOver"
+                                                     Value="True">
+                                                <Setter TargetName="Border"
+                                                        Property="Background"
+                                                        Value="Transparent"/>
+                                            </Trigger>
+
+                                            <Trigger Property="IsSelected"
+                                                     Value="True">
+                                                <Setter TargetName="Border"
+                                                        Property="Background"
+                                                        Value="{StaticResource Brush.SurfaceAlt}"/>
+                                            </Trigger>
+                                            
+                                        </ControlTemplate.Triggers>
+                                        
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Button MouseDoubleClick="LaunchApp_Click"
+                                    Tag="{Binding}"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    HorizontalContentAlignment="Stretch">
+                                
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0"
+                                               Text="▣"
+                                               VerticalAlignment="Center"
+                                               Margin="8,0,0,0"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Name}"
+                                               VerticalAlignment="Center"
+                                               Margin="16,0,0,0"/>
+                                </Grid>
+
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="ButtonBorder"
+                                                BorderThickness="0">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+
+                                            <Trigger Property="IsMouseOver"
+                                                     Value="True">
+                                                <Setter TargetName="ButtonBorder"
+                                                        Property="Background"
+                                                        Value="{StaticResource Brush.Hover}"/>
+                                            </Trigger>
+                                            
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                
+                            </Button>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    
+                </ListBox>
+            </Grid>
+        </Border>
         
+
+        <Grid>
+            
+        </Grid>
     </Grid>
 </Page>
