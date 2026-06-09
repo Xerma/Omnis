@@ -5,7 +5,7 @@
 
 # CUSTOM
 Assets/
-.txt
+*.txt
 
 # User-specific files
 *.rsuser
