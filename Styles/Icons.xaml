@@ -14,7 +14,6 @@
     <Path x:Key="AppIcon" x:Shared="False"
           Data="{StaticResource AppIconGeometry}"
           Width="50" Height="50"
-          Stretch="Uniform"
-          Fill="Red"/>
+          Stretch="Uniform"/>
     
 </ResourceDictionary>
