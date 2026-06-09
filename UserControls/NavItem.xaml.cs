@@ -24,23 +24,56 @@ namespace Omnis.UserControls
         {
             InitializeComponent();
         }
-
-        public static readonly DependencyProperty TitleProperty = 
-            DependencyProperty.Register(nameof(Title), typeof(string), typeof(NavItem), new PropertyMetadata(string.Empty));
-
+        /*
         public string Title
         {
-            get => (string)GetValue(TitleProperty);
+            get => (string)GetValue(TitleProperty); 
             set => SetValue(TitleProperty, value);
         }
+        */
 
-        public static readonly DependencyProperty IconSourceProperty = 
-            DependencyProperty.Register(nameof(IconSource), typeof(ImageSource), typeof(NavItem), new PropertyMetadata(null));
-
-        public ImageSource IconSource
+        public Geometry IconGeometry
         {
-            get => (ImageSource)GetValue(IconSourceProperty);
-            set => SetValue(IconSourceProperty, value);
+            get => (Geometry)GetValue(IconGeometryProperty);
+            set => SetValue(IconGeometryProperty, value);
         }
+
+        public Brush IconBrush
+        {
+            get => (Brush)GetValue(IconBrushProperty);
+            set => SetValue(IconBrushProperty, value);
+        }
+
+        public double IconSize
+        {
+            get => (double)GetValue(IconSizeProperty);
+            set => SetValue(IconSizeProperty, value);
+        }
+
+        public static readonly DependencyProperty IconSizeProperty =
+            DependencyProperty.Register(
+                nameof(IconSize),
+                typeof(double),
+                typeof(NavItem));
+
+        public static readonly DependencyProperty IconBrushProperty = 
+            DependencyProperty.Register(
+                nameof(IconBrush),
+                typeof(Brush),
+                typeof(NavItem));
+
+        public static readonly DependencyProperty IconGeometryProperty = 
+            DependencyProperty.Register(
+                nameof(IconGeometry),
+                typeof(Geometry),
+                typeof(NavItem));
+
+        /*
+        public static readonly DependencyProperty TitleProperty = 
+            DependencyProperty.Register(
+                nameof(Title), 
+                typeof(string), 
+                typeof(NavItem));
+        */
     }
 }
